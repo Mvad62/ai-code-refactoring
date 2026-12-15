@@ -1,0 +1,23 @@
+services:
+  api:
+    build:
+      context: .
+      target: build
+    image: demo-user-api:latest
+    container_name: demo-user-api
+    ports:
+      - "8080:8080"
+    volumes:
+      - ./data:/app/data
+    environment:
+      - DB_PATH=/app/data/test.db
+    restart: unless-stopped
+
+  test:
+    build:
+      context: .
+      target: test
+    image: demo-user-api:test
+    container_name: demo-user-api-test
+    profiles:
+      - test

@@ -1,0 +1,32 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+
+# Data / secrets
+*.db
+passwords.txt
+data/
+
+# Go
+go_server/demo-user-api
+go_server/demo-user-api.exe
+*.exe
+*.out
+*.test
+
+# Coverage
+coverage/
+coverage.out
+*_coverage.out
+*_coverage.html
+
+# IDE / OS
+.idea/
+.vscode/
+.DS_Store
+Thumbs.db
+
+# Local tooling
+.mimocode/

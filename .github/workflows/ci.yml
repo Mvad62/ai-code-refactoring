@@ -1,0 +1,23 @@
+name: CI
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  test:
+    name: Go tests in Docker
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: go_server
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Run tests in Docker
+        run: docker build --target test -t demo-user-api:test .
+
+      - name: Build runtime image
+        run: docker build -t demo-user-api:ci .

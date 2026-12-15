@@ -1,0 +1,6 @@
+data/
+demo-user-api
+demo-user-api.exe
+*.db
+*.log
+__pycache__/
